@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-orbitron: "Orbitron", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* Custom scrollbar and ambient styles */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #000000;
+}
+
+/* Custom animations and text-stroke helpers for sleek futuristic headers */
+.text-stroke {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.15);
+  color: transparent;
+}
+
+/* High-tech animated grid and laser scanning effects */
+.tech-grid-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.tech-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: techGridMove 45s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes techGridMove {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 120px 120px;
+  }
+}
+
+/* Laser sweep line traveling vertically down the grid */
+.tech-laser-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(168, 85, 247, 0.05) 20%, 
+    rgba(168, 85, 247, 0.4) 50%, 
+    rgba(168, 85, 247, 0.05) 80%, 
+    transparent 100%
+  );
+  filter: drop-shadow(0 0 4px rgba(168, 85, 247, 0.6));
+  animation: laserScan 14s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Delayed variations for other sections to create rhythmic diversity */
+.tech-laser-line-delayed-1 {
+  animation: laserScan 18s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: 3s;
+}
+
+.tech-laser-line-delayed-2 {
+  animation: laserScan 16s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: 6s;
+}
+
+@keyframes laserScan {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.8;
+  }
+  95% {
+    opacity: 0.8;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+/* Glowing Neon Snake Path Animations */
+@keyframes snakeDash {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+.animate-snake-1 {
+  stroke-dasharray: 140 280;
+  animation: snakeDash 8s linear infinite;
+}
+
+.animate-snake-2 {
+  stroke-dasharray: 200 400;
+  animation: snakeDash 12s linear infinite;
+}
+
+.animate-snake-3 {
+  stroke-dasharray: 80 250;
+  animation: snakeDash 6s linear infinite;
+}
+
+.animate-snake-4 {
+  stroke-dasharray: 120 300;
+  animation: snakeDash 10s linear infinite;
+}
+
+
