@@ -1,13 +1,14 @@
 import { motion, useScroll, useSpring } from "motion/react";
 import { Helmet } from "react-helmet-async";
 import { Cpu, Settings, Layers, Users, CheckCircle2, Sparkles, Globe, Terminal, Twitter, Github, Linkedin, ArrowRight } from "lucide-react";
+import Preloader from "./components/Preloader";
 import Header from "./components/Header";
 import PricingSection from "./components/PricingSection";
 import TestimonialCarousel from "./components/TestimonialCarousel";
 import FAQSection from "./components/FAQSection";
 import ContactForm from "./components/ContactForm";
 import { WHY_SPHERE_ITEMS, FORGING_FUTURE_BULLETS, AI_SOLUTIONS_ITEMS } from "./constant";
-import { ReactNode } from "react";
+import { useState, ReactNode } from "react";
 
 // Reusable Scroll Reveal Wrapper
 interface ScrollRevealProps {
@@ -39,6 +40,28 @@ function ScrollReveal({ children, delay = 0, direction = "up" }: ScrollRevealPro
   );
 }
 
+// Hero Cascade Stagger Variants
+const heroContainerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.18,
+      delayChildren: 0.15,
+    },
+  },
+};
+
+const heroItemVariants = {
+  hidden: { opacity: 0, y: 35, scale: 0.95 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] as const },
+  },
+};
+
 // Container Animation Variants for staggering
 const containerStagger = {
   hidden: { opacity: 0 },
@@ -61,6 +84,7 @@ const cardStaggerItem = {
 };
 
 export default function App() {
+  const [isLoaded, setIsLoaded] = useState(false);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
@@ -119,6 +143,9 @@ export default function App() {
         <meta property="twitter:image" content="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&h=630&q=80" />
       </Helmet>
 
+      {/* Dynamic Preloader Screen */}
+      <Preloader onComplete={() => setIsLoaded(true)} />
+
       {/* Scroll Progress Bar */}
       <motion.div 
         className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-purple-500 via-violet-600 to-indigo-600 origin-left z-50"
@@ -130,31 +157,54 @@ export default function App() {
 
       {/* Hero / Hero Section  */}
       <section id="hero" className="relative h-[95vh] min-h-[650px] w-full flex items-center justify-center overflow-hidden py-12">
-        {/* Dynamic Glowing Purple Sphere radial gradient underneath title block */}
+        {/* Deep Black Solid Background */}
         <div className="absolute inset-x-0 top-0 h-full w-full bg-[#000000] z-0" />
+
+        {/* High Opacity Dynamic Tech Grid in Hero */}
+        <div className="tech-grid-hero z-10" />
+        <div className="tech-laser-line opacity-60 z-10" />
         
-        {/* The Glow Halo Sphere itself */}
+        {/* The Glow Halo Sphere with Slower, Deep Majestic Heartbeat / Palpito Pulse */}
         <motion.div
           animate={{
-            scale: [0.95, 1.05, 0.98, 1.03, 0.95],
+            scale: [1, 1.10, 1.03, 1.16, 1],
+            opacity: [0.45, 0.80, 0.55, 0.90, 0.45],
           }}
           transition={{
-            duration: 12,
+            duration: 2.8,
             repeat: Infinity,
-            ease: "easeInOut"
+            ease: "easeInOut",
           }}
-          className="absolute w-[440px] h-[440px] md:w-[700px] md:h-[700px] rounded-full bg-gradient-to-br from-[#7c3aed]/40 via-[#d946ef]/20 to-transparent filter blur-[100px] md:blur-[135px] pointer-events-none z-10"
+          className="absolute w-[440px] h-[440px] md:w-[720px] md:h-[720px] rounded-full bg-gradient-to-br from-[#7c3aed]/55 via-[#d946ef]/30 to-transparent filter blur-[95px] md:blur-[135px] pointer-events-none z-10"
         />
 
-        {/* Ambient Grid overlay patterns */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-zinc-950/20 via-black to-black opacity-90 z-20" />
+        {/* Synchronized Deep Core Pulse */}
+        <motion.div
+          animate={{
+            scale: [1, 1.18, 1.06, 1.26, 1],
+            opacity: [0.30, 0.70, 0.40, 0.80, 0.30],
+          }}
+          transition={{
+            duration: 2.8,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute w-[220px] h-[220px] md:w-[360px] md:h-[360px] rounded-full bg-purple-600/40 filter blur-[50px] md:blur-[70px] pointer-events-none z-10"
+        />
 
-        <div className="max-w-7xl mx-auto px-6 relative z-30 text-center flex flex-col items-center justify-center">
+        {/* Ambient radial vignette */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-zinc-950/10 via-black to-black opacity-80 z-20 pointer-events-none" />
+
+        {/* Staggered Hero Content Container (triggers cascade when isLoaded is true) */}
+        <motion.div
+          variants={heroContainerVariants}
+          initial="hidden"
+          animate={isLoaded ? "visible" : "hidden"}
+          className="max-w-7xl mx-auto px-6 relative z-30 text-center flex flex-col items-center justify-center"
+        >
           {/* Top Tag badge label */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            variants={heroItemVariants}
             className="inline-flex items-center space-x-2 bg-white/5 border border-white/10 px-4 py-1.5 rounded-full mb-8 backdrop-blur-sm"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-ping"></span>
@@ -165,19 +215,15 @@ export default function App() {
 
           {/* Majestic Uppercase visual Display Header */}
           <motion.h1
-            initial={{ opacity: 0, y: 35 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="font-orbitron font-extrabold text-6xl sm:text-7xl md:text-9xl tracking-[0.18em] text-white pl-[0.18em] uppercase drop-shadow-[0_0_30px_rgba(168,85,247,0.3)] mb-4"
+            variants={heroItemVariants}
+            className="font-orbitron font-extrabold text-6xl sm:text-7xl md:text-9xl tracking-[0.18em] text-white pl-[0.18em] uppercase drop-shadow-[0_0_35px_rgba(168,85,247,0.45)] mb-4"
           >
             SPHERE
           </motion.h1>
 
           {/* Subtag Line with Diamonds */}
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
+            variants={heroItemVariants}
             className="flex items-center justify-center space-x-3 text-zinc-400 font-display text-sm md:text-xl font-light tracking-[0.15em] uppercase mb-12"
           >
             <span>Just Idea</span>
@@ -186,11 +232,7 @@ export default function App() {
           </motion.div>
 
           {/* Primary CTA button */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.7 }}
-          >
+          <motion.div variants={heroItemVariants}>
             <button
               onClick={() => handleScrollTo("contact")}
               className="group relative px-8 py-4 bg-gradient-to-r from-[#8b5cf6] to-[#6366f1] text-white font-display text-xs tracking-widest uppercase font-bold rounded-full shadow-[0_0_35px_rgba(139,92,246,0.4)] hover:shadow-[0_0_50px_rgba(139,92,246,0.6)] transition-all duration-300 overflow-hidden cursor-pointer"
@@ -202,13 +244,18 @@ export default function App() {
               <span className="absolute inset-0 bg-gradient-to-r from-[#a78bfa] to-[#818cf8] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </button>
           </motion.div>
-        </div>
+        </motion.div>
 
         {/* Scroll down indicator line */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-30 hidden sm:flex flex-col items-center space-y-2 pointer-events-none opacity-55">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={isLoaded ? { opacity: 0.6 } : { opacity: 0 }}
+          transition={{ duration: 0.8, delay: 0.9 }}
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 z-30 hidden sm:flex flex-col items-center space-y-2 pointer-events-none"
+        >
           <span className="font-display text-[9px] tracking-widest uppercase text-zinc-500">Scroll Down</span>
           <div className="w-[1.5px] h-10 bg-gradient-to-b from-purple-500 to-transparent" />
-        </div>
+        </motion.div>
       </section>
 
       {/* WHY SPHERE Section */}
@@ -435,66 +482,16 @@ export default function App() {
       {/* FLEXIBLE PRICING Section */}
       <section id="pricing" className="py-24 sm:py-32 px-6 bg-black relative border-t border-zinc-900/50 overflow-hidden">
         
-        {/* High-tech Snake Game neon paths (looping around corners on a pure black background) */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-          <svg className="absolute w-full h-full text-purple-500/20" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
-            <defs>
-              <linearGradient id="purpleSnakeGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#a855f7" stopOpacity="0.85" />
-                <stop offset="50%" stopColor="#d946ef" stopOpacity="1" />
-                <stop offset="100%" stopColor="#6366f1" stopOpacity="0.85" />
-              </linearGradient>
-              <filter id="neonGlowBlur" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="8" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
+        {/* Dynamic High-Opacity Tech Grid in Pricing Section */}
+        <div className="tech-grid-hero z-0 opacity-80" />
+        <div className="tech-laser-line opacity-50 z-0" />
 
-            {/* Snake 1 - Upper-left winding path */}
-            <path
-              d="M -50 150 L 320 150 L 320 480 L 120 480 L 120 750 L 800 750"
-              fill="none"
-              stroke="url(#purpleSnakeGlow)"
-              strokeWidth="4"
-              strokeLinecap="round"
-              className="animate-snake-1"
-              filter="url(#neonGlowBlur)"
-            />
-            {/* Snake 2 - Middle-right corner winding path */}
-            <path
-              d="M 1400 250 L 980 250 L 980 580 L 1200 580 L 1200 950"
-              fill="none"
-              stroke="url(#purpleSnakeGlow)"
-              strokeWidth="4.5"
-              strokeLinecap="round"
-              className="animate-snake-2"
-              filter="url(#neonGlowBlur)"
-            />
-            {/* Snake 3 - Diagonal-stepped bottom trail */}
-            <path
-              d="M 150 980 L 520 980 L 520 720 L 750 720 L 750 1100"
-              fill="none"
-              stroke="url(#purpleSnakeGlow)"
-              strokeWidth="3.5"
-              strokeLinecap="round"
-              className="animate-snake-3"
-              filter="url(#neonGlowBlur)"
-            />
-            {/* Snake 4 - Long overview top-to-bottom grid traversal */}
-            <path
-              d="M -100 550 L 620 550 L 620 180 L 900 180 L 900 650 L 1300 650"
-              fill="none"
-              stroke="url(#purpleSnakeGlow)"
-              strokeWidth="4"
-              strokeLinecap="round"
-              className="animate-snake-4"
-              filter="url(#neonGlowBlur)"
-            />
-          </svg>
-        </div>
+        {/* Ambient Purple Gradient Sphere (Static Glow without Heartbeat Pulse) */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] md:w-[800px] md:h-[800px] rounded-full bg-gradient-to-br from-[#7c3aed]/40 via-[#d946ef]/20 to-transparent filter blur-[110px] md:blur-[150px] pointer-events-none z-0" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[240px] h-[240px] md:w-[380px] md:h-[380px] rounded-full bg-purple-600/30 filter blur-[60px] md:blur-[90px] pointer-events-none z-0" />
+
+        {/* Ambient radial vignette overlay */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-black/60 to-black opacity-90 z-0 pointer-events-none" />
         
         <div className="max-w-7xl mx-auto relative z-10">
 

@@ -52,6 +52,66 @@ html {
   z-index: 1;
 }
 
+/* High Opacity Tech Grid for Hero */
+.tech-grid-hero {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(168, 85, 247, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 85, 247, 0.22) 1px, transparent 1px);
+  background-size: 55px 55px;
+  animation: techGridMove 30s linear infinite;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,0,0,1) 30%, rgba(0,0,0,0.15) 80%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,0,0,1) 30%, rgba(0,0,0,0.15) 80%, transparent 100%);
+}
+
+/* Mirror Shine Reflection Animation across whole Header */
+@keyframes headerMirrorShine {
+  0% {
+    transform: translateX(-150vw) skewX(-25deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateX(150vw) skewX(-25deg);
+    opacity: 0.8;
+  }
+  51%, 100% {
+    transform: translateX(150vw) skewX(-25deg);
+    opacity: 0;
+  }
+}
+
+.animate-header-mirror-shine {
+  animation: headerMirrorShine 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Mirror Shine Reflection Animation for nav capsule */
+@keyframes mirrorShine {
+  0% {
+    transform: translateX(-180%) skewX(-25deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  45% {
+    transform: translateX(380%) skewX(-25deg);
+    opacity: 1;
+  }
+  46%, 100% {
+    transform: translateX(380%) skewX(-25deg);
+    opacity: 0;
+  }
+}
+
+.animate-mirror-shine {
+  animation: mirrorShine 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
 @keyframes techGridMove {
   from {
     background-position: 0 0;

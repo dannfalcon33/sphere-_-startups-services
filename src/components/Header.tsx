@@ -75,8 +75,14 @@ export default function Header({ onScrollTo }: HeaderProps) {
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[#000000]/70 backdrop-blur-md border-b border-white/5 py-4 px-6 sm:px-10 lg:px-12 transition-all duration-300">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[#000000]/75 backdrop-blur-md border-b border-white/10 py-4 px-6 sm:px-10 lg:px-12 transition-all duration-300 overflow-hidden">
+      {/* Full Header Mirror Shine Sweep Effect across entire header width */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
+        <div className="absolute top-0 bottom-0 w-64 sm:w-96 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-header-mirror-shine" />
+        <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-purple-500/30 to-transparent" />
+      </div>
+
+      <div className="max-w-7xl mx-auto flex items-center justify-between relative z-10">
         {/* Logo */}
         <div 
           className="flex items-center space-x-2 cursor-pointer relative z-50"
@@ -92,12 +98,12 @@ export default function Header({ onScrollTo }: HeaderProps) {
         </div>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden lg:flex items-center space-x-8">
+        <nav className="hidden lg:flex items-center space-x-1 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 backdrop-blur-md shadow-[0_0_20px_rgba(168,85,247,0.08)]">
           {navLinks.map((link) => (
             <button
               key={link.name}
               onClick={() => onScrollTo(link.target)}
-              className="text-sm font-display text-zinc-400 hover:text-white transition-colors duration-200 cursor-pointer"
+              className="px-3.5 py-1.5 text-sm font-display text-zinc-300 hover:text-white hover:bg-white/5 rounded-full transition-all duration-200 cursor-pointer"
             >
               {link.name}
             </button>
