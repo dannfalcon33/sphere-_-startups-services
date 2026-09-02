@@ -6,16 +6,15 @@ interface HeaderProps {
   onScrollTo: (sectionId: string) => void;
 }
 
-// Panel slides in from right on open, slides out to the right on close
+// Panel animation: Enters from right, and on close waits for nav items to fold up first, then slides away to the right
 const panelVariants = {
   closed: {
     x: "100%",
     transition: {
       type: "tween",
-      ease: [0.4, 0, 0.6, 1],
-      duration: 0.45,
-      // Panel waits for children to finish collapsing before sliding out
-      when: "afterChildren",
+      ease: [0.4, 0, 0.2, 1],
+      duration: 0.4,
+      when: "afterChildren", // Wait for nav items to retract upwards before panel slides right
     },
   },
   open: {
@@ -24,48 +23,44 @@ const panelVariants = {
       type: "tween",
       ease: [0.16, 1, 0.3, 1],
       duration: 0.45,
-      // Panel slides in first, then children appear
-      when: "beforeChildren",
+      when: "beforeChildren", // Slide panel in first, then reveal items
     },
   },
 } as const;
 
-// Nav items stagger in from below on open, collapse upward like a blind on close
-const navContainerVariants = {
+// Container: Cascades down on open, and folds up from bottom to top on close like a blind
+const containerVariants = {
   open: {
     transition: {
-      staggerChildren: 0.07,
-      delayChildren: 0.05,
+      staggerChildren: 0.08,
+      delayChildren: 0.1,
     },
   },
   closed: {
     transition: {
-      // Items collapse in reverse order (bottom to top - blind effect)
       staggerChildren: 0.05,
-      staggerDirection: -1,
+      staggerDirection: -1, // Reverse direction from bottom to top
     },
   },
 } as const;
 
-const navItemVariants = {
+// Items: Enter with smooth spring, and retract straight UPWARDS (-35px) on close like a blind/persiana
+const itemVariants = {
+  closed: {
+    opacity: 0,
+    y: -35, // Recoge hacia arriba como persiana
+    transition: {
+      duration: 0.22,
+      ease: "easeIn",
+    },
+  },
   open: {
     opacity: 1,
     y: 0,
-    scaleY: 1,
     transition: {
       type: "spring",
-      stiffness: 130,
-      damping: 16,
-    },
-  },
-  closed: {
-    // Collapse upward like a blind rolling up
-    opacity: 0,
-    y: -28,
-    scaleY: 0.6,
-    transition: {
-      duration: 0.22,
-      ease: [0.4, 0, 1, 1],
+      stiffness: 120,
+      damping: 14,
     },
   },
 } as const;
@@ -93,8 +88,6 @@ export default function Header({ onScrollTo }: HeaderProps) {
     { name: "Contact", target: "contact" }
   ];
 
-  const handleClose = () => setIsOpen(false);
-
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#000000]/75 backdrop-blur-md border-b border-white/10 py-4 px-6 sm:px-10 lg:px-12 transition-all duration-300">
@@ -106,10 +99,10 @@ export default function Header({ onScrollTo }: HeaderProps) {
 
         <div className="max-w-7xl mx-auto flex items-center justify-between relative z-10">
           {/* Logo */}
-          <div
+          <div 
             className="flex items-center space-x-2 cursor-pointer"
             onClick={() => {
-              handleClose();
+              setIsOpen(false);
               onScrollTo("hero");
             }}
           >
@@ -154,26 +147,21 @@ export default function Header({ onScrollTo }: HeaderProps) {
       </header>
 
       {/* Mobile Menu Full-Screen 100% Overlay */}
-      <AnimatePresence mode="wait">
+      <AnimatePresence>
         {isOpen && (
           <motion.div
-            key="mobile-menu"
             variants={panelVariants}
             initial="closed"
             animate="open"
             exit="closed"
-            className="lg:hidden fixed inset-0 h-[100dvh] w-screen bg-black backdrop-blur-2xl z-[9999] flex flex-col p-6 sm:p-10 overflow-hidden"
+            className="lg:hidden fixed inset-0 h-[100dvh] w-screen bg-[#000000]/98 backdrop-blur-2xl z-[9999] flex flex-col justify-between p-6 sm:p-10 overflow-y-auto"
           >
-            {/* Ambient Purple Gradient Bubble in Mobile Menu */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] rounded-full bg-gradient-to-br from-purple-600/30 via-fuchsia-600/15 to-transparent filter blur-[80px] pointer-events-none z-0" />
-            <div className="tech-grid-bg opacity-25 pointer-events-none z-0" />
-
-            {/* Top Bar inside Mobile Menu */}
-            <div className="flex items-center justify-between w-full relative z-10">
-              <div
+            {/* Top Bar inside Mobile Menu without dividing line */}
+            <div className="flex items-center justify-between w-full max-w-7xl mx-auto pb-4 relative z-10">
+              <div 
                 className="flex items-center space-x-2 cursor-pointer"
                 onClick={() => {
-                  handleClose();
+                  setIsOpen(false);
                   onScrollTo("hero");
                 }}
               >
@@ -184,7 +172,7 @@ export default function Header({ onScrollTo }: HeaderProps) {
               </div>
 
               <button
-                onClick={handleClose}
+                onClick={() => setIsOpen(false)}
                 className="text-zinc-300 hover:text-white p-2 rounded-full bg-white/5 border border-white/10 focus:outline-none cursor-pointer"
                 aria-label="Close Menu"
               >
@@ -192,45 +180,45 @@ export default function Header({ onScrollTo }: HeaderProps) {
               </button>
             </div>
 
-            {/* Nav links — blind collapse on exit (top-to-bottom stagger opening, bottom-to-top stagger closing) */}
-            <motion.nav
-              variants={navContainerVariants}
+            {/* Ambient Purple Gradient Bubble in Mobile Menu */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] rounded-full bg-gradient-to-br from-purple-600/30 via-fuchsia-600/15 to-transparent filter blur-[80px] pointer-events-none z-0" />
+            <div className="tech-grid-bg opacity-30 pointer-events-none z-0" />
+
+            {/* Nav links container - Folds upwards like a blind on close */}
+            <motion.nav 
+              variants={containerVariants}
               initial="closed"
               animate="open"
               exit="closed"
-              className="flex flex-col space-y-7 text-center my-auto py-8 relative z-10 overflow-hidden"
+              className="flex flex-col space-y-6 text-center my-auto py-8 relative z-10"
             >
               {navLinks.map((link) => (
-                <motion.div
-                  key={link.name}
-                  variants={navItemVariants}
-                  style={{ originY: 0 }}
-                >
+                <motion.div key={link.name} variants={itemVariants}>
                   <button
                     onClick={() => {
-                      handleClose();
+                      setIsOpen(false);
                       onScrollTo(link.target);
                     }}
-                    className="text-2xl sm:text-3xl font-display font-medium text-zinc-300 hover:text-purple-400 active:scale-95 transition-colors text-center block mx-auto cursor-pointer tracking-wider"
+                    className="text-2xl sm:text-3xl font-display font-medium text-zinc-300 hover:text-purple-400 active:scale-95 transition-all text-center block mx-auto cursor-pointer tracking-wider"
                   >
                     {link.name}
                   </button>
                 </motion.div>
               ))}
-            </motion.nav>
 
-            {/* Bottom CTA Button — no HR, just padding */}
-            <div className="pt-4 max-w-xs mx-auto w-full relative z-10">
-              <button
-                onClick={() => {
-                  handleClose();
-                  onScrollTo("contact");
-                }}
-                className="w-full text-center font-display text-sm tracking-wider uppercase bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-4 rounded-full hover:brightness-110 active:scale-95 transition-all font-semibold cursor-pointer shadow-[0_0_20px_rgba(168,85,247,0.35)]"
-              >
-                Get Started
-              </button>
-            </div>
+              {/* Bottom CTA Button inside container so it also folds smoothly */}
+              <motion.div variants={itemVariants} className="pt-6 max-w-xs mx-auto w-full">
+                <button
+                  onClick={() => {
+                    setIsOpen(false);
+                    onScrollTo("contact");
+                  }}
+                  className="w-full text-center font-display text-sm tracking-wider uppercase bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-4 rounded-full hover:brightness-110 active:scale-95 transition-all font-semibold cursor-pointer shadow-[0_0_20px_rgba(168,85,247,0.35)]"
+                >
+                  Get Started
+                </button>
+              </motion.div>
+            </motion.nav>
           </motion.div>
         )}
       </AnimatePresence>

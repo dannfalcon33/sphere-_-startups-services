@@ -5,25 +5,29 @@ export const WHY_SPHERE_ITEMS: FeatureItem[] = [
     id: "why-1",
     title: "AI-Powered Innovation",
     description: "We leverage cutting-edge AI to build intelligent solutions that drive growth, enhance efficiency, and unlock new possibilities for your business.",
-    iconName: "Cpu"
+    iconName: "Cpu",
+    image: "/images/features/ai-innovation.jpg"
   },
   {
     id: "why-2",
     title: "Bespoke Solutions",
     description: "Every project is a unique journey. We craft tailor-made software that perfectly aligns with your specific business goals and operational needs.",
-    iconName: "Settings"
+    iconName: "Settings",
+    image: "/images/features/bespoke-solutions.jpg"
   },
   {
     id: "why-3",
     title: "Scalable Architecture",
     description: "Future-proof your success. Our solutions are built on robust, scalable architectures ready to grow and adapt alongside your business.",
-    iconName: "Layers"
+    iconName: "Layers",
+    image: "/images/features/scalable-architecture.jpg"
   },
   {
     id: "why-4",
     title: "Dedicated Expert Team",
     description: "Our team consists of leading AI specialists, developers, and designers committed to transforming your vision into a tangible, high-impact reality.",
-    iconName: "Users"
+    iconName: "Users",
+    image: "/images/features/expert-team.jpg"
   }
 ];
 
@@ -47,19 +51,22 @@ export const AI_SOLUTIONS_ITEMS: FeatureItem[] = [
     id: "sol-1",
     title: "Custom AI Avatars",
     description: "We design and develop hyper-realistic or stylized AI avatars for virtual assistance, brand representation, and immersive digital experiences. Your brand's unique personality, embodied.",
-    iconName: "Sparkles"
+    iconName: "Sparkles",
+    image: "/images/solutions/custom-avatars.jpg"
   },
   {
     id: "sol-2",
     title: "Next-Gen AI Influencers",
     description: "Launch virtual influencers that captivate audiences and redefine digital marketing. We create complete AI personas with dynamic personalities, capable of engaging with followers 24/7.",
-    iconName: "Globe"
+    iconName: "Globe",
+    image: "/images/solutions/ai-influencers.jpg"
   },
   {
     id: "sol-3",
     title: "Bespoke AI Systems",
     description: "Beyond avatars, we architect custom AI solutions to solve complex business challenges. From data analysis to process automation, we build the intelligent core for your operations.",
-    iconName: "Terminal"
+    iconName: "Terminal",
+    image: "/images/solutions/ai-systems.jpg"
   }
 ];
 

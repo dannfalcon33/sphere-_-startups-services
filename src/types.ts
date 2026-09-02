@@ -3,6 +3,7 @@ export interface FeatureItem {
   title: string;
   description: string;
   iconName: "Cpu" | "Settings" | "Layers" | "Users" | "UserCheck" | "Globe" | "Terminal" | "Sparkles";
+  image?: string;
 }
 
 export interface PricingPlan {

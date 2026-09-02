@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ChevronDown, HelpCircle, Sparkles } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 interface FAQItem {
   question: string;
@@ -63,29 +63,16 @@ export default function FAQSection() {
                 {/* Accordion Trigger/Header */}
                 <button
                   onClick={() => toggleIndex(idx)}
-                  className="w-full flex items-center justify-between p-6 md:p-7 text-left gap-4 focus:outline-none focus-visible:ring-1 focus-visible:ring-purple-500/50 rounded-2xl z-10 relative"
+                  className="w-full flex items-center justify-between p-6 md:p-7 text-left gap-4 focus:outline-none focus-visible:ring-1 focus-visible:ring-purple-500/50 rounded-2xl z-10 relative cursor-pointer"
                   aria-expanded={isOpen}
                 >
-                  <div className="flex items-center gap-4">
-                    <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center border transition-all duration-300 shrink-0 ${
-                        isOpen
-                          ? "bg-purple-600/15 border-purple-500/45 text-purple-300"
-                          : "bg-zinc-900/50 border-zinc-800 text-zinc-400 group-hover:text-zinc-300"
-                      }`}
-                    >
-                      {isOpen ? (
-                        <Sparkles className="w-4 h-4 animate-pulse" />
-                      ) : (
-                        <HelpCircle className="w-4 h-4" />
-                      )}
-                    </div>
-                    <span className="font-sans font-medium text-base md:text-lg text-white tracking-tight">
-                      {item.question}
-                    </span>
-                  </div>
+                  <span className={`font-sans font-medium text-base md:text-lg transition-colors duration-200 tracking-tight ${
+                    isOpen ? "text-purple-300" : "text-white hover:text-purple-200"
+                  }`}>
+                    {item.question}
+                  </span>
 
-                  {/* Icon Rotator */}
+                  {/* Icon Rotator Chevron */}
                   <div
                     className={`p-2 rounded-lg bg-zinc-900/80 border border-zinc-800 text-zinc-400 transition-transform duration-300 shrink-0 ${
                       isOpen ? "rotate-180 text-purple-400 border-purple-500/30" : ""
@@ -95,7 +82,7 @@ export default function FAQSection() {
                   </div>
                 </button>
 
-                {/* Animated Collapsible Content */}
+                {/* Animated Collapsible Content without HR dividing line */}
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
@@ -104,7 +91,7 @@ export default function FAQSection() {
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                     >
-                      <div className="px-6 pb-6 md:px-7 md:pb-7 pt-1 border-t border-zinc-900/50">
+                      <div className="px-6 pb-6 md:px-7 md:pb-7 pt-0">
                         <p className="font-sans text-sm md:text-base text-zinc-400 leading-relaxed max-w-3xl">
                           {item.answer}
                         </p>

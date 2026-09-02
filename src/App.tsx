@@ -277,7 +277,7 @@ export default function App() {
             </ScrollReveal>
           </div>
 
-          {/* Staggered Grid of 4 features */}
+          {/* Staggered Grid of 4 features with themed purple/black background images */}
           <motion.div 
             variants={containerStagger}
             initial="hidden"
@@ -289,23 +289,36 @@ export default function App() {
               <motion.div
                 key={item.id}
                 variants={cardStaggerItem}
-                className="bg-zinc-900/40 border border-zinc-800 hover:border-purple-500/40 p-8 rounded-3xl flex flex-col items-start text-left space-y-5 transition-all duration-300 hover:bg-[#06040a]/80 shadow-[0_0_15px_rgba(168,85,247,0.12)] hover:shadow-[0_0_25px_rgba(168,85,247,0.3)] group relative overflow-hidden"
+                className="group relative rounded-3xl overflow-hidden border border-zinc-800/80 hover:border-purple-500/60 transition-all duration-500 hover:shadow-[0_0_35px_rgba(168,85,247,0.35)] flex flex-col justify-end min-h-[360px] sm:min-h-[380px] p-6 sm:p-7 bg-zinc-950"
               >
-                {/* Glowing subtle item highlight hover overlay */}
-                <div className="absolute -inset-1 bg-gradient-to-tr from-purple-600/5 via-violet-600/0 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                {/* Background Image with Purple and Black Aesthetic */}
+                {item.image && (
+                  <div className="absolute inset-0 z-0 overflow-hidden">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="w-full h-full object-cover object-center opacity-60 group-hover:opacity-85 group-hover:scale-105 transition-all duration-700 ease-out filter contrast-110 brightness-90"
+                    />
+                    {/* Deep dark gradient overlays for maximum contrast and readability */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/75 to-black/30 z-10 pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/90 z-10 pointer-events-none" />
+                    {/* Purple ambient glow on hover */}
+                    <div className="absolute inset-0 bg-purple-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-10" />
+                  </div>
+                )}
 
-                {/* Styled icon badge */}
-                <div className="p-3 bg-zinc-900/50 border border-zinc-800 rounded-xl group-hover:bg-purple-500/10 group-hover:border-purple-500/20 transition-all duration-300">
-                  {renderIcon(item.iconName)}
+                {/* Content Area */}
+                <div className="relative z-20 flex flex-col space-y-3 mt-auto">
+                  <div className="w-8 h-1 bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full mb-1 group-hover:w-14 transition-all duration-300" />
+                  
+                  <h3 className="font-display font-bold text-white text-xl group-hover:text-purple-300 transition-colors duration-200 drop-shadow-md">
+                    {item.title}
+                  </h3>
+                  
+                  <p className="font-sans text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal drop-shadow-sm">
+                    {item.description}
+                  </p>
                 </div>
-
-                <h3 className="font-display font-bold text-white text-lg group-hover:text-purple-300 transition-colors duration-200">
-                  {item.title}
-                </h3>
-                
-                <p className="font-sans text-xs sm:text-sm text-zinc-400 leading-relaxed font-light">
-                  {item.description}
-                </p>
               </motion.div>
             ))}
           </motion.div>
@@ -445,7 +458,7 @@ export default function App() {
             </ScrollReveal>
           </div>
 
-          {/* Staggered Solutions list */}
+          {/* Staggered Solutions list with themed purple/black background images */}
           <motion.div 
             variants={containerStagger}
             initial="hidden"
@@ -457,18 +470,33 @@ export default function App() {
               <motion.div
                 key={sol.id}
                 variants={cardStaggerItem}
-                className="bg-zinc-900/40 border border-zinc-800 hover:border-purple-500/30 p-8 rounded-3xl flex flex-col text-left space-y-6 transition-all duration-300 hover:bg-[#0d0a17]/50 shadow-[0_0_15px_rgba(168,85,247,0.12)] hover:shadow-[0_0_25px_rgba(168,85,247,0.3)] group"
+                className="group relative rounded-3xl overflow-hidden border border-zinc-800/80 hover:border-purple-500/60 transition-all duration-500 hover:shadow-[0_0_35px_rgba(168,85,247,0.35)] flex flex-col justify-end min-h-[420px] sm:min-h-[460px] p-7 sm:p-9 bg-zinc-950"
               >
-                {/* Styled icon badge */}
-                <div className="w-12 h-12 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center group-hover:bg-purple-600/15 group-hover:border-purple-500/35 group-hover:text-purple-300 transition-all duration-300">
-                  {renderIcon(sol.iconName, "w-5 h-5 text-purple-400")}
-                </div>
+                {/* Background Image with Purple and Black Aesthetic */}
+                {sol.image && (
+                  <div className="absolute inset-0 z-0 overflow-hidden">
+                    <img
+                      src={sol.image}
+                      alt={sol.title}
+                      className="w-full h-full object-cover object-center opacity-55 group-hover:opacity-85 group-hover:scale-105 transition-all duration-700 ease-out filter contrast-115 brightness-90"
+                    />
+                    {/* Dark gradient overlays for high-contrast typography readability */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/35 z-10 pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/95 z-10 pointer-events-none" />
+                    {/* Purple ambient glow on hover */}
+                    <div className="absolute inset-0 bg-purple-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-10" />
+                  </div>
+                )}
 
-                <div className="space-y-3">
-                  <h3 className="font-display font-bold text-white text-lg sm:text-xl group-hover:text-purple-300 transition-colors duration-200">
+                {/* Content Area */}
+                <div className="relative z-20 flex flex-col space-y-3.5 mt-auto">
+                  <div className="w-10 h-1 bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full mb-1 group-hover:w-16 transition-all duration-300" />
+
+                  <h3 className="font-display font-bold text-white text-xl sm:text-2xl group-hover:text-purple-300 transition-colors duration-200 drop-shadow-md">
                     {sol.title}
                   </h3>
-                  <p className="font-sans text-xs sm:text-sm text-zinc-400 leading-relaxed font-light">
+                  
+                  <p className="font-sans text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal drop-shadow-sm">
                     {sol.description}
                   </p>
                 </div>
@@ -566,22 +594,19 @@ export default function App() {
       </section>
 
       {/* LET'S BUILD THE FUTURE Section & Form */}
-      <section id="contact" className="py-24 sm:py-32 px-6 bg-black relative border-t border-zinc-900/50 overflow-hidden">
-        {/* Center Glowing Purple Sphere gradient */}
-        <motion.div
-          animate={{
-            scale: [0.97, 1.03, 0.99, 1.02, 0.97],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] md:w-[600px] md:h-[600px] rounded-full bg-gradient-to-br from-[#7c3aed]/25 via-[#d946ef]/12 to-transparent filter blur-[70px] md:blur-[110px] pointer-events-none z-0"
-        />
+      <section id="contact" className="py-24 sm:py-32 px-6 bg-black relative border-t border-zinc-900/50 overflow-hidden tech-grid-container">
+        {/* Hero-style Tech Grid Background */}
+        <div className="tech-grid-bg" />
+        <div className="tech-laser-line" />
+        <div className="tech-laser-line tech-laser-line-delayed-1" />
 
-        {/* Background purple bottom blob */}
-        <div className="absolute bottom-[-150px] right-[-150px] w-[500px] h-[500px] rounded-full bg-purple-900/10 filter blur-[120px] pointer-events-none" />
+        {/* Hero-style Purple Gradient Sphere (outer glow) */}
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] md:w-[900px] md:h-[900px] rounded-full bg-gradient-to-br from-[#7c3aed]/40 via-[#d946ef]/20 to-transparent filter blur-[110px] md:blur-[160px] pointer-events-none z-0" />
+        {/* Hero-style inner core glow */}
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[220px] h-[220px] md:w-[380px] md:h-[380px] rounded-full bg-purple-600/30 filter blur-[60px] md:blur-[90px] pointer-events-none z-0" />
+
+        {/* Radial vignette overlay like hero */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-black/50 to-black opacity-80 z-0 pointer-events-none" />
         
         <div className="max-w-7xl mx-auto relative z-10">
 
