@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 # ◆ SPHERE — Startups Services
 
@@ -18,7 +18,9 @@
 
 ## 📋 Descripción General
 
-**Sphere** es una landing page de alto rendimiento diseñada para una startup de servicios de software con IA. Presenta una experiencia visual inmersiva con animaciones fluidas, secciones informativas y un flujo de conversión bien estructurado. Construida con **React 19 + TypeScript + Vite** y estilizada con **Tailwind CSS v4** y **Motion (Framer Motion)**.
+**Sphere** es una landing page de alto rendimiento diseñada para una startup de software con inteligencia artificial. Presenta una experiencia visual inmersiva y cinematográfica, construida con **React 19 + TypeScript + Vite 6**, estilizada con **Tailwind CSS v4** y animada con **Motion (Framer Motion v12)**.
+
+La página combina efectos de rejilla tecnológica, burbujas de gradiente pulsantes en púrpura, barridos de luz tipo espejo, líneas de láser escaneando verticalmente, animaciones de entrada escalonadas (`stagger`), y fondos de imagen generados por IA en la temática morado/negro — todo en una experiencia de modo oscuro puro.
 
 ---
 
@@ -26,32 +28,42 @@
 
 ![Sphere Landing Page](./screenshot.png)
 
-*Landing page de SPHERE mostrando el hero con la esfera luminosa de gradiente púrpura, navegación sticky y secciones de contenido en modo oscuro.*
-
 ---
 
 ## 🗂️ Estructura del Proyecto
 
 ```
 sphere-_-startups-services/
-├── index.html              # HTML raíz con fuentes de Google Fonts y meta tags
-├── vite.config.ts          # Configuración de Vite con plugin de React y Tailwind
-├── tsconfig.json           # Configuración de TypeScript
-├── package.json            # Dependencias y scripts del proyecto
-├── .env.example            # Variables de entorno requeridas (GEMINI_API_KEY)
-├── screenshot.png          # Captura de pantalla de la landing page
+├── index.html                   # HTML raíz — Google Fonts, meta SEO tags
+├── vite.config.ts               # Vite + plugin React + Tailwind CSS v4
+├── tsconfig.json                # Configuración TypeScript
+├── package.json                 # Dependencias y scripts npm
+├── .env.example                 # Variables de entorno (GEMINI_API_KEY)
+├── screenshot.png               # Captura de pantalla de la landing page
+├── public/
+│   └── images/
+│       ├── features/            # Imágenes de fondo — WHY SPHERE?
+│       │   ├── ai-innovation.jpg
+│       │   ├── bespoke-solutions.jpg
+│       │   ├── scalable-architecture.jpg
+│       │   └── expert-team.jpg
+│       └── solutions/           # Imágenes de fondo — AI-POWERED SOLUTIONS
+│           ├── custom-avatars.jpg
+│           ├── ai-influencers.jpg
+│           └── ai-systems.jpg
 └── src/
-    ├── main.tsx            # Entry point — monta <App /> con HelmetProvider
-    ├── App.tsx             # Componente raíz — ensamblado de todas las secciones
-    ├── index.css           # Estilos globales, fuentes, animaciones CSS custom
-    ├── types.ts            # Interfaces TypeScript (FeatureItem, PricingPlan, etc.)
-    ├── constant.ts         # Datos estáticos de contenido (items, precios, testimonios)
+    ├── main.tsx                 # Entry point — monta <App /> con HelmetProvider
+    ├── App.tsx                  # Componente raíz — ensamblado de todas las secciones
+    ├── index.css                # Estilos globales, tokens, animaciones CSS custom
+    ├── types.ts                 # Interfaces TypeScript (FeatureItem, PricingPlan, etc.)
+    ├── constant.ts              # Datos estáticos: WHY_SPHERE_ITEMS, AI_SOLUTIONS_ITEMS, etc.
     └── components/
-        ├── Header.tsx          # Barra de navegación sticky con scroll spy
-        ├── PricingSection.tsx  # Toggle mensual/anual + 3 planes de precios
+        ├── Header.tsx           # Navbar sticky con scroll spy, mirror shine y menú responsive
+        ├── Preloader.tsx        # Pantalla de carga con barra de progreso y esfera pulsante
+        ├── PricingSection.tsx   # Toggle mensual/anual + 3 planes de precios
         ├── TestimonialCarousel.tsx  # Carrusel automático de testimonios
-        ├── FAQSection.tsx      # Acordeón de preguntas frecuentes
-        └── ContactForm.tsx     # Formulario de contacto con validación
+        ├── FAQSection.tsx       # Acordeón de preguntas frecuentes animado
+        └── ContactForm.tsx      # Formulario de contacto con validación y estados
 ```
 
 ---
@@ -62,101 +74,125 @@ sphere-_-startups-services/
 |---|---|---|
 | React | 19 | Framework UI y sistema de componentes |
 | TypeScript | ~5.8 | Tipado estático y seguridad del código |
-| Vite | ^6.2 | Bundler y servidor de desarrollo |
-| Tailwind CSS | ^4.1 | Framework de utilidades CSS |
-| Motion (Framer) | ^12.23 | Animaciones y transiciones declarativas |
-| Lucide React | ^0.546 | Biblioteca de iconos SVG |
-| React Helmet Async | ^3.0 | Gestión dinámica de `<head>` y SEO |
+| Vite | ^6.2 | Bundler ultrarrápido y servidor de desarrollo HMR |
+| Tailwind CSS | ^4.1 | Framework de utilidades CSS con tokens custom en `@theme` |
+| Motion (Framer) | ^12.23 | Animaciones y transiciones declarativas (`motion/react`) |
+| Lucide React | ^0.546 | Biblioteca de iconos SVG optimizados |
+| React Helmet Async | ^3.0 | Gestión dinámica de `<head>` y metadatos SEO |
 | Google Generative AI | ^2.4 | SDK para integración con Gemini API |
 | Express | ^4.21 | Servidor Node.js para variables de entorno seguras |
 
 ---
 
-## 🏗️ Arquitectura de la Landing Page
+## 🎬 Experiencia de Carga — Preloader
 
-La página está compuesta por **8 secciones principales** ensambladas en [`App.tsx`](./src/App.tsx), cada una con su ID único para la navegación por smooth scroll.
+Antes de que la landing page sea visible, el usuario ve una **pantalla de carga de pantalla completa** (`Preloader.tsx`) sobre fondo negro puro:
 
-### 1. 🚀 Hero Section (`#hero`)
+- **Burbuja de gradiente central**: Esfera pulsante en morado/fucsia que respira con animación de escala cíclica.
+- **Título `SPHERE`**: En fuente Orbitron con glow text-shadow y efecto de aparición progresiva.
+- **Barra de progreso**: Avanza de 0% a 100% con gradiente `from-purple-500 via-violet-500 to-indigo-500`.
+- **Transición de salida**: Al completarse, el preloader se desvanece y la landing page aparece con animaciones de entrada escalonadas en el Hero.
 
-La primera sección visible al cargar la página. Sus elementos clave:
+---
 
-- **Barra de progreso de scroll** fija en la parte superior con gradiente púrpura→violeta→índigo, animada con `useScroll` + `useSpring` de Motion.
-- **Esfera luminosa animada**: Un `div` circular con gradiente radial `from-[#7c3aed]/40` que pulsa con animación de escala cíclica (`scale: [0.95, 1.05, 0.98, 1.03, 0.95]`, duración 12s en bucle infinito).
-- **Badge de etiqueta superior**: `NEXT GEN SOFTWARE LABS` en mayúsculas con un punto púrpura animado (`animate-ping`).
-- **Título principal `<h1>`**: `SPHERE` en fuente Orbitron, 9xl, tracking ultra-amplio y text-shadow con glow púrpura.
-- **Subtítulo con diamante**: `Just Idea ◆ One Thinking` en fuente display, peso ligero.
-- **CTA Button**: `Get Started` con gradiente, sombra glow, efecto hover overlay y flecha animada que se desplaza hacia la derecha al hacer hover. Navega a `#contact`.
-- **Indicador "Scroll Down"**: Línea vertical con gradiente `from-purple-500 to-transparent`.
+## 🏗️ Secciones de la Landing Page
 
-### 2. 💡 Why Sphere? (`#features`)
+La página está compuesta por **8 secciones principales** ensambladas en `App.tsx`.
 
-Grid de **4 tarjetas de características** con animación stagger al entrar en el viewport (`containerStagger` + `cardStaggerItem` variants de Motion):
+---
 
-| Ítem | Título | Icono |
+### 1. 🚀 Hero Section — `#hero`
+
+**Fondo:**
+- Rejilla tecnológica de alta opacidad (`.tech-grid-hero`) con líneas en `rgba(168,85,247,0.22)` y máscara radial central.
+- Burbuja de gradiente pulsante con latido a 2.8s en `easeInOut`.
+- Línea de láser escaneadora vertical cada 14s.
+- Barra de scroll progress fija con `useScroll` + `useSpring`.
+
+**Contenido (entrada en stagger tras el preloader):**
+- Badge `NEXT GEN SOFTWARE LABS` con punto `animate-ping` púrpura.
+- Título `<h1> SPHERE` en Orbitron 9xl con glow text-shadow.
+- Subtítulo `Just Idea ◆ One Thinking` en Space Grotesk.
+- CTA Button `Get Started` con gradiente y flecha animada en hover.
+- Scroll Indicator con línea vertical degradada.
+
+---
+
+### 2. 💡 Why Sphere? — `#features`
+
+Grid de **4 tarjetas** con fondos de imagen temáticos en morado y negro:
+
+| Card | Título | Imagen |
 |---|---|---|
-| why-1 | AI-Powered Innovation | `Cpu` |
-| why-2 | Bespoke Solutions | `Settings` |
-| why-3 | Scalable Architecture | `Layers` |
-| why-4 | Dedicated Expert Team | `Users` |
+| why-1 | AI-Powered Innovation | Procesador neuronal cuántico holográfico |
+| why-2 | Bespoke Solutions | Cubos de cristal y módulos holográficos |
+| why-3 | Scalable Architecture | Monolitos isométricos cloud con haces de luz |
+| why-4 | Dedicated Expert Team | Red de avatares digitales con sinapsis neuronales |
 
-Cada tarjeta incluye: hover con borde púrpura, overlay de gradiente sutil, badge de icono que cambia de color en hover, y sombra glow animada.
+Cada tarjeta: zoom de imagen en hover, doble overlay de gradiente oscuro, borde púrpura y glow animado, barra de acento que se expande.
 
-### 3. 🧠 Forging the Future (`#about`)
+---
 
-Layout de **2 columnas** (`lg:grid-cols-2`):
+### 3. 🧠 Forging the Future — `#about`
 
-- **Columna izquierda — AI Core Visual**: Tres anillos orbitales animados (rotación continua, velocidades distintas y sentidos opuestos), núcleo central `AI CORE` con gradiente deep-purple y sombra glow. Incluye una tarjeta flotante que muestra **"Uptime Global: 99.998%"** con ícono de checkmark verde.
-- **Columna derecha — Contenido**: Título `FORGING THE FUTURE OF SOFTWARE` con parte en gradiente texto `from-purple-400 to-indigo-400`, dos párrafos descriptivos, y checklist de 3 bullets (`FORGING_FUTURE_BULLETS`):
-  - Pioneering Innovation
-  - Collaborative Partnership
-  - Uncompromising Quality
-- **Fondo decorativo**: `tech-grid-bg` (rejilla CSS) con `tech-laser-line` (línea de escaneo animada).
+Layout de **2 columnas** con fondo de rejilla + láser:
 
-### 4. 🤖 AI-Powered Solutions (`#solutions`)
+- **Columna izquierda**: Tres anillos orbitales animados + núcleo `AI CORE` + tarjeta flotante "Uptime Global: 99.998%".
+- **Columna derecha**: Título con gradiente texto, descripción en párrafos, checklist de 3 bullets (Pioneering Innovation, Collaborative Partnership, Uncompromising Quality).
 
-Grid de **3 tarjetas de servicios** con stagger:
+---
 
-| Ítem | Servicio | Descripción |
+### 4. 🤖 AI-Powered Solutions — `#solutions`
+
+Grid de **3 tarjetas** con fondos de imagen (`min-h-[460px]`):
+
+| Card | Servicio | Imagen |
 |---|---|---|
-| sol-1 | Custom AI Avatars | Avatares hiper-realistas para asistencia virtual y representación de marca |
-| sol-2 | Next-Gen AI Influencers | Influencers virtuales con personalidad dinámica, activos 24/7 |
-| sol-3 | Bespoke AI Systems | Soluciones IA a medida: análisis de datos, automatización de procesos |
+| sol-1 | Custom AI Avatars | Retrato holográfico con redes biométricas en violet glow |
+| sol-2 | Next-Gen AI Influencers | Influencer virtual cyberpunk en neón púrpura/magenta |
+| sol-3 | Bespoke AI Systems | Matriz de redes neuronales en púrpura oscuro |
 
-### 5. 💳 Flexible Pricing (`#pricing`)
+---
 
-Sección con fondo decorativo de **rutas SVG tipo snake game** con gradiente púrpura→fucsia→índigo y efecto glow (`feGaussianBlur`). Delega el renderizado al componente [`<PricingSection />`](./src/components/PricingSection.tsx):
+### 5. 💳 Flexible Pricing — `#pricing`
 
-- Toggle de facturación **Monthly / Annual** (20% de descuento).
-- **3 planes**: Basic ($49/mo), Standard ($149/mo · Most Popular), Premium ($399/mo).
-- El plan *Standard* tiene borde y badge de "Most Popular" destacado.
+Fondo idéntico al Hero (rejilla + láser + burbuja estática). Componente `<PricingSection />`:
 
-### 6. 💬 Testimonials — Trusted by Innovators
-
-Carrusel automático renderizado por [`<TestimonialCarousel />`](./src/components/TestimonialCarousel.tsx) con **4 testimonios** de clientes (`TESTIMONIALS_DATA`):
-
-| Autor | Empresa | Rating |
+| Plan | Precio/mes | |
 |---|---|---|
-| Sarah Jenkins — CMO | InnovateCorp | ⭐⭐⭐⭐⭐ |
-| Marcus Vance — VP Engineering | Ascent Digital | ⭐⭐⭐⭐⭐ |
-| Chloe Bennett — Director Digital | AuraMedia Group | ⭐⭐⭐⭐⭐ |
-| Elena Rostova — Architect | ZenithGroup | ⭐⭐⭐⭐⭐ |
+| Basic | $49 | — |
+| Standard | $149 | ⭐ Most Popular |
+| Premium | $399 | — |
 
-Cada tarjeta muestra: avatar con gradiente único, nombre, rol, empresa y cita.
+Toggle Monthly / Annual con 20% de descuento automático.
 
-### 7. ❓ FAQ (`#faq`)
+---
 
-Acordeón de preguntas frecuentes renderizado por [`<FAQSection />`](./src/components/FAQSection.tsx). Las preguntas se expanden/colapsan con animación suave. Etiqueta de sección: `COMMON INQUIRIES`.
+### 6. 💬 Testimonials
 
-### 8. 📬 Contact (`#contact`)
+Carrusel automático `<TestimonialCarousel />` con 4 tarjetas de testimonios (Sarah Jenkins, Marcus Vance, Chloe Bennett, Elena Rostova), cada una con avatar de iniciales + gradiente único, nombre, rol, empresa y cita.
 
-Formulario de contacto renderizado por [`<ContactForm />`](./src/components/ContactForm.tsx) con efecto de esfera glow central animada (pulso `scale: [0.97, 1.03, 0.99, 1.02, 0.97]`, duración 8s). Incluye un blob decorativo de gradiente en la esquina inferior derecha.
+---
+
+### 7. ❓ Common Inquiries — `#faq`
+
+Acordeón `<FAQSection />` con **6 preguntas** que se expanden con animación de altura fluida, chevron rotatorio 180°, sin íconos de pregunta ni línea divisoria al expandir.
+
+---
+
+### 8. 📬 Let's Build The Future — `#contact`
+
+Fondo idéntico al Hero (rejilla + láseres + burbuja + vignette). Componente `<ContactForm />`:
+
+- Campos: Full Name, Email Address, Message (textarea).
+- Botón **Send Message** a ancho completo (`w-full`).
+- Estados: `idle` → `submitting` (spinner) → `success` (mensaje de confirmación).
+
+---
 
 ### 🦶 Footer
 
-Layout de **4 columnas** (`md:grid-cols-4`):
-- **Logo + Slogan** (span 2 cols)
-- **Quick Links**: Features, About Us, Solutions, Pricing, Contact — todos con smooth scroll
-- **Follow Us**: Iconos de Twitter, GitHub y LinkedIn
+4 columnas: Logo + Slogan, Quick Links (scroll suave a cada sección), Follow Us (Twitter, GitHub, LinkedIn), Copyright.
 
 ---
 
@@ -164,60 +200,72 @@ Layout de **4 columnas** (`md:grid-cols-4`):
 
 ### Paleta de Colores
 
-| Token | Color | Uso |
+| Token | Valor | Uso |
 |---|---|---|
-| Background principal | `#000000` | Fondo de todas las secciones |
-| Accent primario | `#a855f7` (purple-500) | Bordes, íconos, highlights |
-| Accent secundario | `#6366f1` (indigo-500) | Gradientes, CTA |
-| Accent terciario | `#d946ef` (fuchsia-500) | Detalles de snake paths |
+| Background | `#000000` | Fondo de todas las secciones |
+| Accent primario | `#a855f7` (purple-500) | Bordes, highlights, barras de acento |
+| Gradiente start | `#7c3aed` (violet-700) | Esferas, botones, glows |
+| Gradiente end | `#4f46e5` (indigo-600) | Botones CTA, gradientes de texto |
+| Accent terciario | `#d946ef` (fuchsia-500) | Detalles de esfera hero |
 | Texto principal | `#ffffff` | Títulos |
 | Texto secundario | `zinc-400` | Párrafos y descripciones |
-| Tarjetas | `zinc-900/40` | Fondos de cards con transparencia |
+| Superficies | `zinc-900/40` | Fondos de cards |
+| Bordes | `zinc-800` | Bordes de tarjetas y formularios |
 
 ### Fuentes (Google Fonts)
 
-- **Orbitron** — Títulos principales y logo (`font-orbitron`), peso black/extrabold
-- **Space Grotesk** — Textos display y subtítulos (`font-display`)
-- **Inter** — Cuerpo de texto y descripciones (`font-sans`)
+| Familia | Clase Tailwind | Uso | Pesos |
+|---|---|---|---|
+| **Orbitron** | `font-orbitron` | Logo, títulos de sección, labels técnicos | 600–900 |
+| **Space Grotesk** | `font-display` | Subtítulos, párrafos display | 300–700 |
+| **Inter** | `font-sans` | Cuerpo de texto, formularios | 300–700 |
+| **JetBrains Mono** | `font-mono` | Labels monospace, badges técnicos | 400–500 |
 
-### Componente de Animación Reutilizable — `ScrollReveal`
+### Animaciones CSS Custom
+
+| Clase | Efecto | Duración |
+|---|---|---|
+| `.tech-grid-bg` | Rejilla sutil con desplazamiento diagonal | 45s infinito |
+| `.tech-grid-hero` | Rejilla alta opacidad + máscara radial | 30s infinito |
+| `.tech-laser-line` | Línea de láser que barre verticalmente | 14s infinito |
+| `.tech-laser-line-delayed-1` | Variación desfasada 3s | 18s infinito |
+| `.animate-header-mirror-shine` | Barrido de brillo tipo espejo sobre el header completo | 3.5s infinito |
+
+### Componente `ScrollReveal`
 
 ```tsx
-// Componente wrapper que aplica reveal al entrar al viewport
 <ScrollReveal direction="up" delay={0.2}>
   <h2>Contenido animado</h2>
 </ScrollReveal>
 ```
 
-Soporta: `direction: "up" | "down" | "left" | "right" | "none"` y `delay` en segundos.
+Soporta `direction: "up" | "down" | "left" | "right" | "none"` y `delay` en segundos. Usa `whileInView` con `viewport={{ once: true }}`.
 
 ---
 
 ## 🔄 Flujo de Navegación
 
-La navegación por la página es completamente controlada por smooth scroll mediante la función `handleScrollTo(id)` del componente `App`:
+```
+Preloader completo  →  Hero (animaciones stagger de entrada)
+Logo click          →  #hero (scroll al top)
+Features            →  #features
+About               →  #about
+Solutions           →  #solutions
+Pricing             →  #pricing
+Contact / Get Started  →  #contact
+```
 
-```
-Logo click → #hero (top)
-Features → #features
-About → #about  
-Solutions → #solutions
-Pricing → #pricing
-Contact → #contact
-Get Started (CTA) → #contact
-```
+**Menú Responsive (Mobile):** Overlay full-screen con apertura desde la derecha y cierre tipo persiana (items se retraen hacia arriba en stagger inverso, luego el panel desliza a la derecha).
 
 ---
 
 ## 🔍 SEO
 
-La página implementa metadatos completos con `react-helmet-async`:
+Metadatos completos con `react-helmet-async`:
 
-- **Title**: `Sphere | Startups Services`
-- **Meta description**: Descripción de servicios de AI Avatars y deep learning
-- **Meta keywords**: AI Avatars, Virtual Influencers, Startups Services, Deep Learning
-- **Open Graph** (Facebook): `og:type`, `og:url`, `og:title`, `og:description`, `og:image`
-- **Twitter Card**: `twitter:card`, `twitter:url`, `twitter:title`, `twitter:image`
+- Title, meta description, meta keywords.
+- Open Graph: `og:type`, `og:title`, `og:description`, `og:image`.
+- Twitter Card: `twitter:card`, `twitter:title`, `twitter:image`.
 
 ---
 
@@ -238,20 +286,20 @@ cd sphere-_-startups-services
 # 2. Instalar dependencias
 npm install
 
-# 3. Configurar variables de entorno
+# 3. Configurar variables de entorno (opcional, solo para integración Gemini)
 cp .env.example .env.local
-# Editar .env.local y agregar tu GEMINI_API_KEY
+# Agregar: GEMINI_API_KEY=tu_clave_aqui
 
 # 4. Iniciar servidor de desarrollo
 npm run dev
 # → http://localhost:3000
 ```
 
-### Scripts disponibles
+### Scripts Disponibles
 
 | Comando | Descripción |
 |---|---|
-| `npm run dev` | Servidor de desarrollo en `localhost:3000` |
+| `npm run dev` | Servidor de desarrollo con HMR en `localhost:3000` |
 | `npm run build` | Build de producción en `/dist` |
 | `npm run preview` | Preview del build de producción |
 | `npm run lint` | Verificación de tipos TypeScript (`tsc --noEmit`) |
@@ -261,19 +309,17 @@ npm run dev
 
 ## 🌐 Variables de Entorno
 
-Crear un archivo `.env.local` basado en `.env.example`:
-
 ```env
 GEMINI_API_KEY=tu_clave_de_api_de_gemini_aqui
 ```
 
-> ⚠️ **Importante**: Nunca commitees tu `.env.local` al repositorio. Está incluido en `.gitignore`.
+> ⚠️ Nunca commitees tu `.env.local`. Está incluido en `.gitignore`.
 
 ---
 
 ## 📦 Deploy
 
-El proyecto está configurado para desplegarse en **Cloudflare Pages**. El build de producción se genera en `/dist` con:
+El build de producción se genera en `/dist` y es compatible con **Cloudflare Pages** y otras plataformas de hosting estático:
 
 ```bash
 npm run build
